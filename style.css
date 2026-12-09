@@ -90,9 +90,42 @@ h1 { margin-top: 1.05rem; font-size: clamp(4.35rem, 7.5vw, 7rem); font-weight: 7
 .research-tabs button { min-height: 54px; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--green); font-weight: 740; line-height: 1.4; }
 .research-tabs button:hover { border-color: var(--green); }
 .research-tabs [aria-selected='true'] { border-color: var(--green); background: var(--green); color: #fffdf6; }
-.research-panel { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.7rem 3rem; align-items: start; padding: clamp(1.2rem, 3.2vw, 2.35rem); border: 1px solid #cbd7cb; border-radius: 4px; background: #eaf0e7; }
+.research-panel { padding: clamp(1rem, 3.2vw, 2.35rem); border: 1px solid #cbd7cb; border-radius: 4px; background: #eaf0e7; }
 .research-panel h3 { font-size: 1.32rem; }
-.research-panel h3 + p { max-width: 42rem; margin-top: .55rem; color: #3a4d43; }
+.research-panel-head p { max-width: 51rem; margin-top: .55rem; color: #3a4d43; }
+.research-exploration { margin-top: 1.2rem; }
+.research-exploration:has(.geology-figure:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2.5vw, 2.1rem); }
+.geology-figure { position: sticky; z-index: 2; top: calc(var(--header) + 16px); min-width: 0; margin: 0; border: 1px solid #96aea1; border-radius: 5px; overflow: hidden; background: #f7f9f2; }
+.geology-figure canvas { display: block; width: 100%; height: auto; background: #365c51; }
+.geology-figure figcaption { padding: .68rem .8rem .72rem; }
+.diagram-caption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .18rem .75rem; }
+.diagram-caption span { color: #53665b; font-size: .8rem; }
+.diagram-legend { display: flex; flex-wrap: wrap; gap: .12rem .85rem; list-style: none; padding: 0; margin: .25rem 0 0; }
+.diagram-legend li { display: inline-flex; align-items: center; gap: .36rem; color: #43594e; font-size: .86rem; }
+.diagram-legend li::before { content: ''; width: .75rem; height: .64rem; border-radius: 2px; background: var(--swatch); }
+[data-geology='crust'] .diagram-legend li:nth-child(1), [data-geology='ridges'] .diagram-legend li:nth-child(2) { --swatch: #a8784c; }
+[data-geology='crust'] .diagram-legend li:nth-child(2) { --swatch: #975e4d; }
+[data-geology='crust'] .diagram-legend li:nth-child(3), [data-geology='ridges'] .diagram-legend li:nth-child(3), [data-geology='subduction'] .diagram-legend li:nth-child(2) { --swatch: #365c51; }
+[data-geology='ridges'] .diagram-legend li:nth-child(1), [data-geology='subduction'] .diagram-legend li:nth-child(1) { --swatch: #527a89; }
+[data-geology='subduction'] .diagram-legend li:nth-child(3)::before { background: linear-gradient(90deg, #85adba 50%, #d1934a 50%); }
+.field-notes h4, .research-exercise h4 { margin: 0; font-size: 1.11rem; line-height: 1.42; }
+.field-hint { margin-top: .35rem; font-size: .88rem; color: #4b5e53; }
+.field-notes ol { display: grid; gap: .64rem; list-style: none; margin: .75rem 0 0; padding: 0; }
+.field-step { position: relative; border: 1px solid #c1cfc3; border-left: 3px solid #9eafa0; border-radius: 4px; background: #f8faf5; padding: .62rem .88rem .8rem; }
+.field-step:has([aria-pressed='true']) { border-color: #849b8e; border-left-color: #376250; background: #fdfdf8; }
+.field-step-title, .field-step button { margin: 0; padding: 0; color: #284b3c; font: 720 1rem/1.34 var(--sans); }
+.field-step button { display: block; width: 100%; min-height: 42px; border: 0; background: transparent; text-align: start; text-underline-offset: .2em; }
+.field-step button:hover, .field-step button:focus-visible { text-decoration: underline; }
+.field-step button[aria-pressed='true'] { text-decoration: underline; text-decoration-color: #8c7346; }
+.field-step p, .research-exercise details p { color: #40564b; }
+.research-panel-end { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: start; gap: 1rem clamp(1rem, 2.5vw, 2.1rem); margin-top: 1.2rem; padding-top: 1.15rem; border-top: 1px solid #bdcbbd; }
+.research-exercise h4 { margin-bottom: .45rem; }
+.research-exercise details { border-bottom: 1px solid #bacbbd; }
+.research-exercise summary { display: flex; justify-content: space-between; gap: .6rem; align-items: center; min-height: 44px; padding: .35rem .1rem; color: #284b3c; font-size: .93rem; font-weight: 700; list-style: none; }
+.research-exercise summary::-webkit-details-marker { display: none; }
+.research-exercise summary::after { content: '+'; flex: none; font-size: 1.16rem; }
+.research-exercise details[open] summary::after { content: '−'; }
+.research-exercise details p { padding: .16rem .1rem .75rem; }
 .related { border-inline-start: 1px solid #aabbaa; padding-inline-start: 1.25rem; }
 .related p { margin-bottom: .3rem; color: #4d5e54; font-size: .86rem; }
 .related a { color: #263c32; font-weight: 700; }
@@ -153,6 +186,7 @@ h1 { margin-top: 1.05rem; font-size: clamp(4.35rem, 7.5vw, 7rem); font-weight: 7
 .experience li span { display: block; color: var(--muted); font-size: .88rem; }
 .experience .experience-date { font-variant-numeric: tabular-nums; }
 .news-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.news-filters { margin-bottom: 1rem; }
 .news-list li { display: grid; gap: .5rem; align-content: start; padding: 1.25rem; border: 1px solid var(--line); border-radius: 4px; }
 .news-list h3 { font-size: 1.08rem; }
 .news-list p { color: var(--muted); }
@@ -191,6 +225,13 @@ dialog textarea { display: block; width: 100%; padding: .55rem; margin-bottom: .
   .about-intro { grid-template-columns: minmax(96px, 23%) minmax(0, 1fr); }
 }
 
+@media (max-width: 760px) {
+  .research-exploration:has(.geology-figure:not([hidden])), .research-panel-end { grid-template-columns: minmax(0, 1fr); }
+  .geology-figure { top: var(--header); }
+  .geology-figure canvas { max-height: 230px; object-fit: contain; }
+  .related { padding: .7rem 0 0; border-inline: 0; border-top: 1px solid #aabbaa; }
+}
+
 @media (max-width: 620px) {
   :root { --header: 62px; }
   .frame { width: calc(100% - 36px); }
@@ -214,8 +255,9 @@ dialog textarea { display: block; width: 100%; padding: .55rem; margin-bottom: .
   .split-head .text-link { display: inline-block; margin-top: .72rem; }
   .research-tabs { gap: .22rem; }
   .research-tabs button { padding: .45rem .24rem; font-size: .84rem; }
-  .research-panel { grid-template-columns: 1fr; gap: .9rem; }
-  .related { padding: .7rem 0 0; border-inline: 0; border-top: 1px solid #aabbaa; }
+  .geology-figure figcaption { padding: .52rem .62rem .6rem; }
+  .diagram-legend { gap: .12rem .58rem; }
+  .diagram-legend li { font-size: .81rem; }
   .publication-search { flex: 1 1 100%; }
   .publication { grid-template-columns: 3rem minmax(0, 1fr); row-gap: .32rem; }
   .publication-actions { grid-column: 2; }
@@ -225,6 +267,11 @@ dialog textarea { display: block; width: 100%; padding: .55rem; margin-bottom: .
   .footer-main .button { flex: none; }
 }
 
+@media (max-height: 590px) and (max-width: 760px) {
+  .geology-figure { position: static; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .geology-figure { position: static; }
 }

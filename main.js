@@ -106,6 +106,7 @@ function setupResearch() {
   });
   showTab(0);
   tabs.hidden = false;
+  setupGeology(panels);
 }
 
 function setupPublications() {
@@ -187,7 +188,28 @@ function setupCopyButtons() {
   });
 }
 
+function setupNews() {
+  const filters = document.querySelector('.news-filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const stories = [...document.querySelectorAll('[data-news-year]')];
+  const status = document.querySelector('#news-status');
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const selected = button.dataset.year;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    let count = 0;
+    stories.forEach(story => {
+      const year = story.dataset.newsYear;
+      story.hidden = selected !== 'all' && (selected === 'archive' ? year >= '2023' : year !== selected);
+      if (!story.hidden) count += 1;
+    });
+    status.textContent = `${status.dataset.caption} · ${button.textContent} (${count})`;
+  }));
+  filters.hidden = false;
+}
+
 setupNavigation();
 setupResearch();
 setupPublications();
 setupCopyButtons();
+setupNews();

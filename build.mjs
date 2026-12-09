@@ -1,11 +1,12 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { copy, experience, news, research, site, works } from './content.mjs';
+import { exploration } from './exploration.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
 
-const sectionIds = ['home', 'research', 'publications', 'admissions', 'about'];
+const sectionIds = ['home', 'research', 'publications', 'admissions', 'about', 'news'];
 
 function urlFor(work) {
   return work.url ?? `https://doi.org/${work.doi}`;
@@ -38,6 +39,41 @@ function workRow(work, lang, t) {
     </li>`;
 }
 
+function researchPanel(item, lang, t) {
+  const [name, description] = item[lang];
+  const work = works.find(entry => entry.id === item.work);
+  const { question, legend, steps, exercise, choices } = exploration[item.id][lang];
+  return `
+    <div class="research-panel" id="panel-${item.id}" data-panel="${item.id}">
+      <div class="research-panel-head">
+        <h3>${name}</h3><p>${description}</p>
+      </div>
+      <div class="research-exploration">
+        <figure class="geology-figure" data-geology="${item.id}" hidden>
+          <canvas width="960" height="490" aria-hidden="true"></canvas>
+          <figcaption>
+            <div class="diagram-caption"><strong class="diagram-observation">${steps[0][0]}</strong><span>${t.diagramLabel}</span></div>
+            <ul class="diagram-legend">${legend.map(label => `<li>${label}</li>`).join('')}</ul>
+          </figcaption>
+        </figure>
+        <div class="field-notes">
+          <h4>${question}</h4>
+          <p class="field-hint" hidden>${t.researchHint}</p>
+          <ol>
+            ${steps.map(([label, detail]) => `<li class="field-step"><h5 class="field-step-title">${label}</h5><button type="button" aria-pressed="false" hidden>${label}</button><p>${detail}</p></li>`).join('')}
+          </ol>
+        </div>
+      </div>
+      <div class="research-panel-end">
+        <div class="research-exercise">
+          <h4>${exercise}</h4>
+          ${choices.map(([choice, feedback]) => `<details name="exercise-${item.id}"><summary>${choice}</summary><p>${feedback}</p></details>`).join('')}
+        </div>
+        <div class="related"><p>${t.related}</p><a href="#work-${work.id}">${escape(work[lang])}</a></div>
+      </div>
+    </div>`;
+}
+
 function page(lang) {
   const t = copy[lang];
   const chinese = lang === 'zh';
@@ -49,6 +85,8 @@ function page(lang) {
   const pageUrl = chinese ? site.url : `${site.url}en/`;
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t.emailSubject)}&body=${encodeURIComponent(t.emailBody)}`;
   const publicationList = works.map(work => workRow(work, lang, t)).join('');
+  const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+  const recentYears = [...new Set(latestNews.map(item => item.date.slice(0, 4)))].filter(year => year >= '2023');
 
   const structured = {
     '@context': 'https://schema.org', '@type': 'Person', name: t.name, alternateName: t.otherName,
@@ -76,6 +114,7 @@ function page(lang) {
   <link rel="icon" href="${root}assets/icon.png" type="image/png">
   <link rel="stylesheet" href="${root}style.css">
   <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>
+  <script src="${root}geology.js" defer></script>
   <script src="${root}main.js" defer></script>
 </head>
 <body data-copied="${t.copied}" data-copy-fallback="${t.copyFallback}" data-count-singular="${t.result(1)}" data-count-plural="${t.result(0)}">
@@ -122,13 +161,7 @@ function page(lang) {
           <div class="research-tabs" data-tabs hidden aria-labelledby="research-heading">
             ${research.map(item => `<button type="button" id="tab-${item.id}" data-research="${item.id}">${item[lang][0]}</button>`).join('')}
           </div>
-          ${research.map(item => {
-            const work = works.find(entry => entry.id === item.work);
-            return `<div class="research-panel" id="panel-${item.id}" data-panel="${item.id}">
-            <div><h3>${item[lang][0]}</h3><p>${item[lang][1]}</p></div>
-            <div class="related"><p>${t.related}</p><a href="#work-${work.id}">${escape(work[lang])}</a></div>
-          </div>`;
-          }).join('')}
+          ${research.map(item => researchPanel(item, lang, t)).join('').trimStart()}
         </div>
       </div>
     </section>
@@ -186,8 +219,14 @@ function page(lang) {
     <section id="news" class="section section-white" aria-labelledby="news-heading">
       <div class="frame">
         <header class="section-head"><h2 id="news-heading">${t.newsTitle}</h2><p>${t.newsIntro}</p></header>
+        <div class="news-filters topic-buttons" role="group" aria-label="${t.newsFilter}" hidden>
+          <button type="button" class="chip" data-year="all" aria-pressed="true">${t.allNews}</button>
+          ${recentYears.map(year => `<button type="button" class="chip" data-year="${year}" aria-pressed="false">${year}</button>`).join('')}
+          <button type="button" class="chip" data-year="archive" aria-pressed="false">${t.earlierNews}</button>
+        </div>
+        <p class="sr-only" id="news-status" role="status" data-caption="${t.newsTitle}"></p>
         <ul class="news-list">
-          ${news.map(({ date, url, [lang]: [label, heading, description] }) => `<li><p class="news-meta"><time datetime="${date}">${date}</time><span>${label}</span></p><h3><a href="${url}">${heading}</a></h3><p>${description}</p><a class="text-link" href="${url}">${t.readSource}</a></li>`).join('')}
+          ${latestNews.map(({ date, url, [lang]: [label, heading, description] }) => `<li data-news-year="${date.slice(0, 4)}"><p class="news-meta"><time datetime="${date}">${date}</time><span>${label}</span></p><h3><a href="${escape(url)}">${heading}</a></h3><p>${description}</p><a class="text-link" href="${escape(url)}" aria-label="${escape(`${t.readSource} · ${heading}`)}">${t.readSource}</a></li>`).join('')}
         </ul>
       </div>
     </section>

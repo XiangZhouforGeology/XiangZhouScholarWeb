@@ -8,8 +8,9 @@ The bilingual academic homepage of Xiang Zhou at China University of Geosciences
 
 直接打开 `index.html` 即可离线浏览，外部链接需要联网。也可以在项目目录运行 `python -m http.server 8000`，然后访问 [本地预览](http://localhost:8000/)。
 
-- 在 `content.mjs` 中更新双语内容、论文和动态。修改后运行 `node build.mjs` 重新生成两份 HTML。
-- `style.css` 管理布局和样式。`main.js` 管理移动端导航、研究标签页、成果检索、复制引用和回首页按钮。
+- 在 `content.mjs` 中更新双语简介、论文和动态，在 `exploration.mjs` 中更新研究探索。修改后运行 `node build.mjs` 重新生成两份 HTML。
+- `geology.js` 绘制并更新研究区的概念剖面。`main.js` 管理移动端导航、研究标签页、成果检索、引用复制、动态筛选和回首页按钮。
+- `style.css` 管理响应式布局。访客开启“减少动态效果”时，剖面以静态形式显示。
 - 校内主页、论文 DOI、ORCID、学校招生目录和图片出处可从网页进入。首图为 NASA 国际空间站影像，肖像来自校内主页。
 
 ## GitHub Pages

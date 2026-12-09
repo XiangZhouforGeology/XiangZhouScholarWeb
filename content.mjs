@@ -19,11 +19,12 @@ export const site = {
 export const copy = {
   zh: {
     name: '周翔', otherName: 'Xiang Zhou', description: '周翔，中国地质大学（武汉）副研究员、硕士生导师。研究深部地壳与浅部地幔的矿物学、岩石学和地球化学。了解硕士招生、研究方向和代表性成果。',
-    nav: ['首页', '研究方向', '学术成果', '招生', '个人简介'], menu: '菜单', switchLanguage: 'EN', switchLabel: 'View this page in English', skip: '跳到主要内容',
+    nav: ['首页', '研究方向', '学术成果', '招生', '个人简介', '学术动态'], menu: '菜单', switchLanguage: 'EN', switchLabel: 'View this page in English', skip: '跳到主要内容',
     university: '中国地质大学（武汉）', school: '地球与行星科学学院', role: '副研究员 · 硕士生导师',
     hero: '研究深部地壳与浅部地幔，关注熔体与流体如何在地壳和地幔中迁移，并改变岩石组成。',
     admissionsLink: '硕士招生', researchLink: '浏览研究方向', researchTitle: '研究方向',
     researchIntro: '从青藏高原到现代洋中脊，结合矿物学、岩石学与地球化学，追踪岩石记录的构造、岩浆和热液过程。',
+    researchHint: '向下滚动或点选线索，查看剖面中的对应位置。', diagramLabel: '概念剖面 · 不按比例',
     related: '相关论文', worksTitle: '学术成果', worksIntro: '代表性论文与教材。可按主题筛选，或搜索题名、作者、期刊和 DOI。', scholarLink: '在 Google Scholar 查看完整列表',
     topics: { all: '全部成果', crust: '大陆岩石圈', ridges: '大洋岩石圈', subduction: '俯冲与熔岩反应', teaching: '教学著作' },
     search: '搜索学术成果', searchPlaceholder: '搜索题名、作者、DOI…', result: n => `共 ${n} 项成果`, none: '未找到匹配的成果。请更换搜索词或筛选主题。',
@@ -37,17 +38,19 @@ export const copy = {
       ['如何确认招生名额和报考条件？', '招生名额可通过邮件咨询。报考资格、专业目录和申请时间以中国地质大学（武汉）研究生招生信息网公布的当年信息为准。'],
     ],
     aboutTitle: '个人简介', about: '我在中国地质大学（武汉）开展岩石学研究与教学。研究关注熔体和流体的产生、抽取、迁移及其与岩石的反应，以及这些过程与岩浆活动、构造变形和热液活动之间的联系。',
-    profileLink: '查看校内个人主页', experienceTitle: '教育与学术经历', newsTitle: '学术动态', newsIntro: '学校发布的科研报道、教学成果与团队动态。', readSource: '阅读原文',
+    profileLink: '查看校内个人主页', experienceTitle: '教育与学术经历', newsTitle: '学术动态', newsIntro: '近期论文与开放数据、科研项目、会议交流和团队活动。', readSource: '查看来源',
+    newsFilter: '按年份筛选学术动态', allNews: '全部年份', earlierNews: '更早',
     footerHome: '回到首页', location: '中国 · 武汉', imageSource: '首图摄影', photoCaption: '喜马拉雅山脉 · 国际空间站影像', portraitAlt: '周翔在山间湖畔的照片',
     photoRights: 'NASA 图片使用指南', homeLabel: '周翔个人主页', navLabel: '主导航',
   },
   en: {
     name: 'Xiang Zhou', otherName: '周翔', description: 'Xiang Zhou, Associate Researcher and master’s supervisor at China University of Geosciences (Wuhan). Explore petrology research, publications and graduate opportunities.',
-    nav: ['Home', 'Research', 'Publications', 'Admissions', 'About'], menu: 'Menu', switchLanguage: '中文', switchLabel: '查看中文主页', skip: 'Skip to main content',
+    nav: ['Home', 'Research', 'Publications', 'Admissions', 'About', 'Updates'], menu: 'Menu', switchLanguage: '中文', switchLabel: '查看中文主页', skip: 'Skip to main content',
     university: 'China University of Geosciences (Wuhan)', school: 'School of Earth and Planetary Sciences', role: 'Associate Researcher · Master’s Supervisor',
     hero: 'I study the deep crust and shallow mantle, focusing on how migrating melts and fluids change the composition of rocks.',
     admissionsLink: 'Master’s admissions', researchLink: 'Explore my research', researchTitle: 'Research',
     researchIntro: 'From the Tibetan Plateau to modern ocean ridges, I use mineralogy, petrology, and geochemistry to trace tectonic, magmatic, and hydrothermal processes recorded in rocks.',
+    researchHint: 'Scroll down or select a clue to highlight its position in the cross-section.', diagramLabel: 'Conceptual section · not to scale',
     related: 'Related publication', worksTitle: 'Selected publications', worksIntro: 'Browse peer-reviewed papers and a teaching book. Filter by topic or search by title, author, journal, or DOI.', scholarLink: 'View all publications on Google Scholar',
     topics: { all: 'All works', crust: 'Continental lithosphere', ridges: 'Oceanic lithosphere', subduction: 'Subduction & melt–rock interaction', teaching: 'Teaching book' },
     search: 'Search publications', searchPlaceholder: 'Search titles, authors, DOIs…', result: n => `${n} ${n === 1 ? 'work' : 'works'}`, none: 'No matching works. Try a different search or topic.',
@@ -61,7 +64,8 @@ export const copy = {
       ['How do I confirm availability and eligibility?', 'Email me about availability. For eligibility, programme listings, and deadlines, consult the university’s graduate admissions information for your intended year of entry.'],
     ],
     aboutTitle: 'About', about: 'I teach and conduct petrology research at China University of Geosciences (Wuhan). I study the generation, extraction, and migration of melts and fluids, how they react with rocks, and how these processes interact with magmatism, tectonic deformation, and hydrothermal activity.',
-    profileLink: 'University faculty profile', experienceTitle: 'Education and academic appointments', newsTitle: 'Academic updates', newsIntro: 'Research, teaching, and mentoring updates from the university.', readSource: 'Read the original report',
+    profileLink: 'University faculty profile', experienceTitle: 'Education and academic appointments', newsTitle: 'Academic updates', newsIntro: 'Recent papers, open data, research projects, conference contributions, and mentoring activities.', readSource: 'View source',
+    newsFilter: 'Filter updates by year', allNews: 'All years', earlierNews: 'Earlier',
     footerHome: 'Back to home', location: 'Wuhan, China', imageSource: 'Hero photograph', photoCaption: 'Himalaya · International Space Station', portraitAlt: 'Portrait of Xiang Zhou by a mountain lake',
     photoRights: 'NASA media guidelines', homeLabel: 'Xiang Zhou’s homepage', navLabel: 'Main navigation',
   },
@@ -156,14 +160,64 @@ export const experience = [
 
 export const news = [
   {
-    date: '2025-11-04', url: 'https://gpmr.cug.edu.cn/info/1027/3583.htm',
-    zh: ['学术交流', '地矿论坛发布周翔学术报告预告', '地质过程与成矿预测全国重点实验室发布第 38 场地矿论坛预告。'],
-    en: ['Seminar', 'Geology and Mineral Resources Forum announces talk by Xiang Zhou', 'The CUG state key laboratory announced the 38th seminar in its 2025 series.'],
+    date: '2026-10-10', url: 'https://graduate.cug.edu.cn/info/1158/19765.htm',
+    zh: ['团队动态', '岩石圈演化导学团队举办新生交流会', '校方报道，团队在九月邀请导师与高年级学生和新生交流科研规划、读研体验和职业选择。'],
+    en: ['Mentoring', 'Lithosphere evolution team welcomes new graduate students', 'The graduate school reported a September discussion on research planning, graduate life, and career choices with mentors and senior students.'],
+  },
+  {
+    date: '2026-08', url: 'https://doi.org/10.18654/1000-0569/2026.08.19',
+    zh: ['论文', '岩石磁性记录玉石沟橄榄岩的水–岩反应', '周翔与合作者比较不同蛇纹石化程度样品的磁性和矿物组合，研究流体如何改造北祁连地幔岩。'],
+    en: ['Paper', 'Rock magnetism records water–rock reactions at Yushigou', 'Zhou and colleagues compared magnetic properties and minerals in peridotites to investigate how fluids altered mantle rocks now exposed in the North Qilian orogen.'],
+  },
+  {
+    date: '2026-07-23', url: 'https://data.mendeley.com/datasets/vj8rrzh8jz/1',
+    zh: ['开放数据', '西秦岭壳幔研究开放地球化学数据', '周翔与合作者公开西秦岭中三叠世镁铁质岩石的矿物化学、锆石年代与同位素数据。'],
+    en: ['Open data', 'Open geochemical data for crust–mantle research in West Qinling', 'Zhou co-contributed mineral chemistry, zircon ages, and isotope data from Middle Triassic mafic rocks.'],
+  },
+  {
+    date: '2026-06-29', url: 'https://wp.csiro.au/ismums2026/files/2026/06/ISMUMS2026-AbstractVolume_20260626.pdf#page=59',
+    zh: ['会议摘要', '地幔循环与成矿研究入选 ISMUMS 2026 摘要集', '周翔参与署名的海报摘要讨论地幔循环与铬、铂族元素和镍的成矿联系。'],
+    en: ['Conference abstract', 'Mantle cycling and mineralization featured at ISMUMS 2026', 'A poster abstract coauthored by Zhou discusses how mantle cycling relates to chromium, platinum-group element, and nickel mineralization.'],
+  },
+  {
+    date: '2026-03-25', url: 'https://link.springer.com/article/10.1007/s00410-026-02308-x',
+    zh: ['论文', '日喀则地幔岩记录古洋中脊熔体通道的重复利用', '周翔参与的研究根据纯橄岩结构与矿物化学，提出早期熔体形成的通道后来被另一类熔体再次利用。'],
+    en: ['Paper', 'Mantle rocks record reuse of melt channels at an ancient ridge', 'A study coauthored by Zhou uses dunite textures and mineral chemistry to infer that later melts reused channels formed by earlier melt–rock reactions.'],
+  },
+  {
+    date: '2025-11-06', url: 'https://gpmr.cug.edu.cn/info/1027/3583.htm',
+    zh: ['学术报告', '地矿论坛：贫岩浆型洋中脊的岩浆与构造活动', '论坛公告列周翔为报告人，主题为大西洋中段慢速洋中脊的岩浆与构造活动及其相互影响。'],
+    en: ['Seminar', 'Magmatism and tectonics at magma-poor mid-ocean ridges', 'The forum announcement lists Zhou as speaker on the interplay of magmatism and tectonics at the slow-spreading Mid-Atlantic Ridge.'],
   },
   {
     date: '2025-06-16', url: 'https://graduate.cug.edu.cn/info/1105/11165.htm',
     zh: ['团队动态', '岩石圈演化及其效应导学团队获评校级示范导学团队', '周翔为团队成员。'],
     en: ['Mentoring', 'Lithosphere evolution team recognised for graduate mentoring', 'Xiang Zhou is a member of the team.'],
+  },
+  {
+    date: '2025-03', url: 'https://doi.org/10.1016/j.lithos.2025.107968',
+    zh: ['论文', '柴北缘大陆碰撞带东西段记录不同的岩浆演化', '周翔参与的研究比较柴北缘东西两段花岗质岩石的锆石年代、同位素和全岩地球化学。'],
+    en: ['Paper', 'Eastern and western North Qaidam record different magmatic histories', 'The coauthored study compared zircon ages, isotope data, and whole-rock geochemistry from granitoids across the collision belt.'],
+  },
+  {
+    date: '2024-09-04', url: 'https://link.springer.com/article/10.1007/s11430-024-1371-x',
+    zh: ['论文', '用富集玄武岩追踪华北克拉通边缘地幔演化', '周翔参与的研究结合玄武岩地球化学和熔融模拟，推断华北克拉通西北缘的深部地幔性质。'],
+    en: ['Paper', 'Enriched basalts trace mantle evolution at a craton margin', 'The coauthored study used basalt geochemistry and melting models to constrain mantle properties beneath the northwestern edge of the North China Craton.'],
+  },
+  {
+    date: '2024-06-01', url: `${academicHome}/zh_CN/kyxm/81061/content/6440.htm`,
+    zh: ['科研项目', '用蛇绿岩脉体追踪俯冲带中的硫与金属', '周翔主持实验室开放基金课题，利用岩石中保存的脉体，研究硫和伴生金属如何迁移与富集。'],
+    en: ['Research project', 'Ophiolite veins trace sulfur and metals in subduction zones', 'Zhou led a laboratory-funded project using veins preserved in ophiolites to investigate how sulfur and associated metals move and concentrate.'],
+  },
+  {
+    date: '2024-05-18', url: 'https://www.csmpg.gyig.cas.cn/tzgg2017/202405/P020241227456723841046.pdf#page=6',
+    zh: ['会议报告', '地幔岩石地球化学研讨会：慢速洋脊中的辉长质透镜体', '学会议程列周翔为报告人，主题为大西洋慢速扩张洋脊贫岩浆区段的辉长质透镜体与熔体交代。'],
+    en: ['Conference talk', 'Mantle geochemistry meeting: gabbroic lenses at a slow-spreading ridge', 'The programme lists Zhou as speaker on gabbroic lenses and melt metasomatism in a magma-poor segment of the Mid-Atlantic Ridge.'],
+  },
+  {
+    date: '2023-12-01', url: `${academicHome}/zh_CN/kyxm/81061/content/6439.htm`,
+    zh: ['科研项目', '参与地幔循环与成矿元素研究', '周翔作为研究骨干参与国家重点研发计划课题，研究地幔物质循环与铬、铂族元素和镍的迁移和富集。'],
+    en: ['Research project', 'Research on mantle cycling and ore-forming elements', 'Zhou is listed as a core participant in a national project on mantle cycling and the redistribution and concentration of chromium, platinum-group elements, and nickel.'],
   },
   {
     date: '2022-10-28', url: `${academicHome}/zh_CN/zzcg/81062/content/4728.htm`,

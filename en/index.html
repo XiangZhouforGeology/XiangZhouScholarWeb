@@ -18,6 +18,7 @@
   <link rel="icon" href="../assets/icon.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Xiang Zhou","alternateName":"周翔","url":"https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/en/","image":"https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/assets/xiang-zhou.webp","worksFor":{"@type":"CollegeOrUniversity","name":"China University of Geosciences (Wuhan)"},"jobTitle":"Associate Researcher","sameAs":["https://grzy.cug.edu.cn/096088/zh_CN/index/11636/list/index.htm","https://scholar.google.com/citations?user=rpYxnDgAAAAJ","https://orcid.org/0000-0001-5089-8283"]}</script>
+  <script src="../geology.js" defer></script>
   <script src="../main.js" defer></script>
 </head>
 <body data-copied="Copied" data-copy-fallback="Copy the citation below" data-count-singular="1 work" data-count-plural="0 works">
@@ -29,7 +30,7 @@
         <span class="brand-text"><span>Xiang Zhou</span><span lang="zh-CN">周翔</span></span>
       </a>
       <nav id="site-nav" aria-label="Main navigation">
-        <a href="#home" aria-current="location">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#admissions">Admissions</a><a href="#about">About</a>
+        <a href="#home" aria-current="location">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#admissions">Admissions</a><a href="#about">About</a><a href="#news">Updates</a>
       </nav>
       <div class="header-actions">
         <a class="language" href="../index.html" hreflang="zh-CN" lang="zh-CN" aria-label="查看中文主页">中文</a>
@@ -65,15 +66,89 @@
             <button type="button" id="tab-crust" data-research="crust">Tibetan lithosphere</button><button type="button" id="tab-ridges" data-research="ridges">Modern mid-ocean ridges</button><button type="button" id="tab-subduction" data-research="subduction">Subduction-zone processes</button>
           </div>
           <div class="research-panel" id="panel-crust" data-panel="crust">
-            <div><h3>Tibetan lithosphere</h3><p>Rocks from the middle and lower crust of the Lhasa terrane, together with ophiolites from the Yarlung Tsangpo suture and Qilian orogen, help constrain the composition and evolution of the Tibetan lithosphere.</p></div>
-            <div class="related"><p>Related publication</p><a href="#work-lhasa">Early Mesozoic deep-crust reworking beneath the central Lhasa terrane (South Tibet): Evidence from intermediate gneiss xenoliths in granites</a></div>
-          </div><div class="research-panel" id="panel-ridges" data-panel="ridges">
-            <div><h3>Modern mid-ocean ridges</h3><p>I study mantle peridotites, melt pathways, and melt–rock reactions along the slow-spreading Mid-Atlantic Ridge and the ultraslow-spreading Southwest Indian Ridge.</p></div>
-            <div class="related"><p>Related publication</p><a href="#work-mid-atlantic">Melt–rock interaction at the slow-spreading Mid-Atlantic Ridge</a></div>
-          </div><div class="research-panel" id="panel-subduction" data-panel="subduction">
-            <div><h3>Subduction-zone processes</h3><p>Rock assemblages in forearc mantle and ophiolites preserve evidence of how melts and fluids migrate, react, and change mantle composition in subduction zones.</p></div>
-            <div class="related"><p>Related publication</p><a href="#work-yushigou">Melt Migration and Interaction in a Dunite Channel System within Oceanic Forearc Mantle: The Yushigou Harzburgite–Dunite Associations, North Qilian Ophiolite (NW China)</a></div>
-          </div>
+      <div class="research-panel-head">
+        <h3>Tibetan lithosphere</h3><p>Rocks from the middle and lower crust of the Lhasa terrane, together with ophiolites from the Yarlung Tsangpo suture and Qilian orogen, help constrain the composition and evolution of the Tibetan lithosphere.</p>
+      </div>
+      <div class="research-exploration">
+        <figure class="geology-figure" data-geology="crust" hidden>
+          <canvas width="960" height="490" aria-hidden="true"></canvas>
+          <figcaption>
+            <div class="diagram-caption"><strong class="diagram-observation">Start at the outcrop</strong><span>Conceptual section · not to scale</span></div>
+            <ul class="diagram-legend"><li>Upper crust</li><li>Lower crust</li><li>Upper mantle</li></ul>
+          </figcaption>
+        </figure>
+        <div class="field-notes">
+          <h4>How can gneiss inside granite record the history of the deep crust?</h4>
+          <p class="field-hint" hidden>Scroll down or select a clue to highlight its position in the cross-section.</p>
+          <ol>
+            <li class="field-step"><h5 class="field-step-title">Start at the outcrop</h5><button type="button" aria-pressed="false" hidden>Start at the outcrop</button><p>Gneiss xenoliths enclosed in granite from the Lhasa terrane provide samples of the deep crust. Their contacts with the host rock help establish which rocks magma carried to shallower levels.</p></li><li class="field-step"><h5 class="field-step-title">Read the minerals</h5><button type="button" aria-pressed="false" hidden>Read the minerals</button><p>Under the microscope, mineral contacts, reaction textures, and deformation help distinguish metamorphic and magmatic events.</p></li><li class="field-step"><h5 class="field-step-title">Put events in order</h5><button type="button" aria-pressed="false" hidden>Put events in order</button><p>Zircon cores and rims can record separate growth events. U–Pb ages and isotopic evidence help distinguish inherited material from later additions.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="research-panel-end">
+        <div class="research-exercise">
+          <h4>How would you test whether the rock was modified more than once?</h4>
+          <details name="exercise-crust"><summary>Date the host granite alone</summary><p>The age of the host constrains the timing of magmatism. Earlier events in the xenolith are best tested using minerals and dates from the xenolith itself.</p></details><details name="exercise-crust"><summary>Compare zircon cores and rims from the xenolith</summary><p>Image the growth zones first, date them separately, and then use textures and isotopes to interpret the geological events each age represents.</p></details>
+        </div>
+        <div class="related"><p>Related publication</p><a href="#work-lhasa">Early Mesozoic deep-crust reworking beneath the central Lhasa terrane (South Tibet): Evidence from intermediate gneiss xenoliths in granites</a></div>
+      </div>
+    </div>
+    <div class="research-panel" id="panel-ridges" data-panel="ridges">
+      <div class="research-panel-head">
+        <h3>Modern mid-ocean ridges</h3><p>I study mantle peridotites, melt pathways, and melt–rock reactions along the slow-spreading Mid-Atlantic Ridge and the ultraslow-spreading Southwest Indian Ridge.</p>
+      </div>
+      <div class="research-exploration">
+        <figure class="geology-figure" data-geology="ridges" hidden>
+          <canvas width="960" height="490" aria-hidden="true"></canvas>
+          <figcaption>
+            <div class="diagram-caption"><strong class="diagram-observation">Look for seafloor faults</strong><span>Conceptual section · not to scale</span></div>
+            <ul class="diagram-legend"><li>Seawater</li><li>Oceanic crust</li><li>Mantle</li></ul>
+          </figcaption>
+        </figure>
+        <div class="field-notes">
+          <h4>Why are mantle rocks exposed on some mid-ocean ridges?</h4>
+          <p class="field-hint" hidden>Scroll down or select a clue to highlight its position in the cross-section.</p>
+          <ol>
+            <li class="field-step"><h5 class="field-step-title">Look for seafloor faults</h5><button type="button" aria-pressed="false" hidden>Look for seafloor faults</button><p>In some magma-poor spreading segments, faulting exposes rocks that were once deep below the seafloor. The slow-spreading Mid-Atlantic Ridge and ultraslow-spreading Southwest Indian Ridge provide different settings to investigate.</p></li><li class="field-step"><h5 class="field-step-title">Identify the mantle rock</h5><button type="button" aria-pressed="false" hidden>Identify the mantle rock</button><p>Peridotite sampled by dredging and drilling helps distinguish mantle exposures from oceanic crust and identify later alteration.</p></li><li class="field-step"><h5 class="field-step-title">Trace a melt pathway</h5><button type="button" aria-pressed="false" hidden>Trace a melt pathway</button><p>Chromite-bearing dunite veins in some Mid-Atlantic Ridge samples preserve clues to how melts migrated and reacted with surrounding mantle rocks.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="research-panel-end">
+        <div class="research-exercise">
+          <h4>What would you examine first if a sample contained a dunite vein?</h4>
+          <details name="exercise-ridges"><summary>Compare minerals in the vein and host rock</summary><p>Changes in mineral assemblage, texture, and chemistry help test whether the vein records reaction between melt and its host.</p></details><details name="exercise-ridges"><summary>Infer the spreading rate from vein width</summary><p>Vein width describes local geometry. A plate-spreading rate calls for regional seafloor or plate-motion evidence.</p></details>
+        </div>
+        <div class="related"><p>Related publication</p><a href="#work-mid-atlantic">Melt–rock interaction at the slow-spreading Mid-Atlantic Ridge</a></div>
+      </div>
+    </div>
+    <div class="research-panel" id="panel-subduction" data-panel="subduction">
+      <div class="research-panel-head">
+        <h3>Subduction-zone processes</h3><p>Rock assemblages in forearc mantle and ophiolites preserve evidence of how melts and fluids migrate, react, and change mantle composition in subduction zones.</p>
+      </div>
+      <div class="research-exploration">
+        <figure class="geology-figure" data-geology="subduction" hidden>
+          <canvas width="960" height="490" aria-hidden="true"></canvas>
+          <figcaption>
+            <div class="diagram-caption"><strong class="diagram-observation">Locate the subducting plate</strong><span>Conceptual section · not to scale</span></div>
+            <ul class="diagram-legend"><li>Subducting slab</li><li>Mantle wedge</li><li>Fluid and melt paths</li></ul>
+          </figcaption>
+        </figure>
+        <div class="field-notes">
+          <h4>What clues do fluids and melts leave as they pass through the mantle?</h4>
+          <p class="field-hint" hidden>Scroll down or select a clue to highlight its position in the cross-section.</p>
+          <ol>
+            <li class="field-step"><h5 class="field-step-title">Locate the subducting plate</h5><button type="button" aria-pressed="false" hidden>Locate the subducting plate</button><p>A subducting slab can release aqueous fluids. Reaction products in rocks help test whether fluids modified the mantle above it.</p></li><li class="field-step"><h5 class="field-step-title">Recognise different reactions</h5><button type="button" aria-pressed="false" hidden>Recognise different reactions</button><p>Fluid-driven serpentinization and reactions between silicate melt and rock can leave different minerals and textures. Several lines of evidence help distinguish them.</p></li><li class="field-step"><h5 class="field-step-title">Follow a melt channel</h5><button type="button" aria-pressed="false" hidden>Follow a melt channel</button><p>Harzburgite and dunite at Yushigou in the North Qilian ophiolite preserve clues to forearc processes. Comparing mineral chemistry in channels and surrounding rocks helps test how melts migrated and reacted.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="research-panel-end">
+        <div class="research-exercise">
+          <h4>How would you test whether a dunite channel focused melt flow?</h4>
+          <details name="exercise-subduction"><summary>Analyse one spot in the centre</summary><p>A single spot identifies local mineral chemistry. Comparing the channel with the host rock better tests the extent and pattern of reaction.</p></details><details name="exercise-subduction"><summary>Sample across the channel and its margins</summary><p>Compare textures, mineral chemistry, and contacts along the transect to test whether the change is concentrated near the channel and to identify other possible causes.</p></details>
+        </div>
+        <div class="related"><p>Related publication</p><a href="#work-yushigou">Melt Migration and Interaction in a Dunite Channel System within Oceanic Forearc Mantle: The Yushigou Harzburgite–Dunite Associations, North Qilian Ophiolite (NW China)</a></div>
+      </div>
+    </div>
         </div>
       </div>
     </section>
@@ -238,9 +313,15 @@
 
     <section id="news" class="section section-white" aria-labelledby="news-heading">
       <div class="frame">
-        <header class="section-head"><h2 id="news-heading">Academic updates</h2><p>Research, teaching, and mentoring updates from the university.</p></header>
+        <header class="section-head"><h2 id="news-heading">Academic updates</h2><p>Recent papers, open data, research projects, conference contributions, and mentoring activities.</p></header>
+        <div class="news-filters topic-buttons" role="group" aria-label="Filter updates by year" hidden>
+          <button type="button" class="chip" data-year="all" aria-pressed="true">All years</button>
+          <button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button><button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button><button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button><button type="button" class="chip" data-year="2023" aria-pressed="false">2023</button>
+          <button type="button" class="chip" data-year="archive" aria-pressed="false">Earlier</button>
+        </div>
+        <p class="sr-only" id="news-status" role="status" data-caption="Academic updates"></p>
         <ul class="news-list">
-          <li><p class="news-meta"><time datetime="2025-11-04">2025-11-04</time><span>Seminar</span></p><h3><a href="https://gpmr.cug.edu.cn/info/1027/3583.htm">Geology and Mineral Resources Forum announces talk by Xiang Zhou</a></h3><p>The CUG state key laboratory announced the 38th seminar in its 2025 series.</p><a class="text-link" href="https://gpmr.cug.edu.cn/info/1027/3583.htm">Read the original report</a></li><li><p class="news-meta"><time datetime="2025-06-16">2025-06-16</time><span>Mentoring</span></p><h3><a href="https://graduate.cug.edu.cn/info/1105/11165.htm">Lithosphere evolution team recognised for graduate mentoring</a></h3><p>Xiang Zhou is a member of the team.</p><a class="text-link" href="https://graduate.cug.edu.cn/info/1105/11165.htm">Read the original report</a></li><li><p class="news-meta"><time datetime="2022-10-28">2022-10-28</time><span>Teaching</span></p><h3><a href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/zzcg/81062/content/4728.htm">Practical Guide to Igneous Petrogenesis published</a></h3><p>The book introduces petrological methods and case studies for practical coursework.</p><a class="text-link" href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/zzcg/81062/content/4728.htm">Read the original report</a></li><li><p class="news-meta"><time datetime="2019-03-13">2019-03-13</time><span>Research</span></p><h3><a href="https://kjc.cug.edu.cn/info/1191/3800.htm">Ancient sedimentary rocks help locate the Lhasa Block</a></h3><p>The study traces the position of the Lhasa Block during the breakup of the Rodinia supercontinent.</p><a class="text-link" href="https://kjc.cug.edu.cn/info/1191/3800.htm">Read the original report</a></li>
+          <li data-news-year="2026"><p class="news-meta"><time datetime="2026-10-10">2026-10-10</time><span>Mentoring</span></p><h3><a href="https://graduate.cug.edu.cn/info/1158/19765.htm">Lithosphere evolution team welcomes new graduate students</a></h3><p>The graduate school reported a September discussion on research planning, graduate life, and career choices with mentors and senior students.</p><a class="text-link" href="https://graduate.cug.edu.cn/info/1158/19765.htm" aria-label="View source · Lithosphere evolution team welcomes new graduate students">View source</a></li><li data-news-year="2026"><p class="news-meta"><time datetime="2026-08">2026-08</time><span>Paper</span></p><h3><a href="https://doi.org/10.18654/1000-0569/2026.08.19">Rock magnetism records water–rock reactions at Yushigou</a></h3><p>Zhou and colleagues compared magnetic properties and minerals in peridotites to investigate how fluids altered mantle rocks now exposed in the North Qilian orogen.</p><a class="text-link" href="https://doi.org/10.18654/1000-0569/2026.08.19" aria-label="View source · Rock magnetism records water–rock reactions at Yushigou">View source</a></li><li data-news-year="2026"><p class="news-meta"><time datetime="2026-07-23">2026-07-23</time><span>Open data</span></p><h3><a href="https://data.mendeley.com/datasets/vj8rrzh8jz/1">Open geochemical data for crust–mantle research in West Qinling</a></h3><p>Zhou co-contributed mineral chemistry, zircon ages, and isotope data from Middle Triassic mafic rocks.</p><a class="text-link" href="https://data.mendeley.com/datasets/vj8rrzh8jz/1" aria-label="View source · Open geochemical data for crust–mantle research in West Qinling">View source</a></li><li data-news-year="2026"><p class="news-meta"><time datetime="2026-06-29">2026-06-29</time><span>Conference abstract</span></p><h3><a href="https://wp.csiro.au/ismums2026/files/2026/06/ISMUMS2026-AbstractVolume_20260626.pdf#page=59">Mantle cycling and mineralization featured at ISMUMS 2026</a></h3><p>A poster abstract coauthored by Zhou discusses how mantle cycling relates to chromium, platinum-group element, and nickel mineralization.</p><a class="text-link" href="https://wp.csiro.au/ismums2026/files/2026/06/ISMUMS2026-AbstractVolume_20260626.pdf#page=59" aria-label="View source · Mantle cycling and mineralization featured at ISMUMS 2026">View source</a></li><li data-news-year="2026"><p class="news-meta"><time datetime="2026-03-25">2026-03-25</time><span>Paper</span></p><h3><a href="https://link.springer.com/article/10.1007/s00410-026-02308-x">Mantle rocks record reuse of melt channels at an ancient ridge</a></h3><p>A study coauthored by Zhou uses dunite textures and mineral chemistry to infer that later melts reused channels formed by earlier melt–rock reactions.</p><a class="text-link" href="https://link.springer.com/article/10.1007/s00410-026-02308-x" aria-label="View source · Mantle rocks record reuse of melt channels at an ancient ridge">View source</a></li><li data-news-year="2025"><p class="news-meta"><time datetime="2025-11-06">2025-11-06</time><span>Seminar</span></p><h3><a href="https://gpmr.cug.edu.cn/info/1027/3583.htm">Magmatism and tectonics at magma-poor mid-ocean ridges</a></h3><p>The forum announcement lists Zhou as speaker on the interplay of magmatism and tectonics at the slow-spreading Mid-Atlantic Ridge.</p><a class="text-link" href="https://gpmr.cug.edu.cn/info/1027/3583.htm" aria-label="View source · Magmatism and tectonics at magma-poor mid-ocean ridges">View source</a></li><li data-news-year="2025"><p class="news-meta"><time datetime="2025-06-16">2025-06-16</time><span>Mentoring</span></p><h3><a href="https://graduate.cug.edu.cn/info/1105/11165.htm">Lithosphere evolution team recognised for graduate mentoring</a></h3><p>Xiang Zhou is a member of the team.</p><a class="text-link" href="https://graduate.cug.edu.cn/info/1105/11165.htm" aria-label="View source · Lithosphere evolution team recognised for graduate mentoring">View source</a></li><li data-news-year="2025"><p class="news-meta"><time datetime="2025-03">2025-03</time><span>Paper</span></p><h3><a href="https://doi.org/10.1016/j.lithos.2025.107968">Eastern and western North Qaidam record different magmatic histories</a></h3><p>The coauthored study compared zircon ages, isotope data, and whole-rock geochemistry from granitoids across the collision belt.</p><a class="text-link" href="https://doi.org/10.1016/j.lithos.2025.107968" aria-label="View source · Eastern and western North Qaidam record different magmatic histories">View source</a></li><li data-news-year="2024"><p class="news-meta"><time datetime="2024-09-04">2024-09-04</time><span>Paper</span></p><h3><a href="https://link.springer.com/article/10.1007/s11430-024-1371-x">Enriched basalts trace mantle evolution at a craton margin</a></h3><p>The coauthored study used basalt geochemistry and melting models to constrain mantle properties beneath the northwestern edge of the North China Craton.</p><a class="text-link" href="https://link.springer.com/article/10.1007/s11430-024-1371-x" aria-label="View source · Enriched basalts trace mantle evolution at a craton margin">View source</a></li><li data-news-year="2024"><p class="news-meta"><time datetime="2024-06-01">2024-06-01</time><span>Research project</span></p><h3><a href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/kyxm/81061/content/6440.htm">Ophiolite veins trace sulfur and metals in subduction zones</a></h3><p>Zhou led a laboratory-funded project using veins preserved in ophiolites to investigate how sulfur and associated metals move and concentrate.</p><a class="text-link" href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/kyxm/81061/content/6440.htm" aria-label="View source · Ophiolite veins trace sulfur and metals in subduction zones">View source</a></li><li data-news-year="2024"><p class="news-meta"><time datetime="2024-05-18">2024-05-18</time><span>Conference talk</span></p><h3><a href="https://www.csmpg.gyig.cas.cn/tzgg2017/202405/P020241227456723841046.pdf#page=6">Mantle geochemistry meeting: gabbroic lenses at a slow-spreading ridge</a></h3><p>The programme lists Zhou as speaker on gabbroic lenses and melt metasomatism in a magma-poor segment of the Mid-Atlantic Ridge.</p><a class="text-link" href="https://www.csmpg.gyig.cas.cn/tzgg2017/202405/P020241227456723841046.pdf#page=6" aria-label="View source · Mantle geochemistry meeting: gabbroic lenses at a slow-spreading ridge">View source</a></li><li data-news-year="2023"><p class="news-meta"><time datetime="2023-12-01">2023-12-01</time><span>Research project</span></p><h3><a href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/kyxm/81061/content/6439.htm">Research on mantle cycling and ore-forming elements</a></h3><p>Zhou is listed as a core participant in a national project on mantle cycling and the redistribution and concentration of chromium, platinum-group elements, and nickel.</p><a class="text-link" href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/kyxm/81061/content/6439.htm" aria-label="View source · Research on mantle cycling and ore-forming elements">View source</a></li><li data-news-year="2022"><p class="news-meta"><time datetime="2022-10-28">2022-10-28</time><span>Teaching</span></p><h3><a href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/zzcg/81062/content/4728.htm">Practical Guide to Igneous Petrogenesis published</a></h3><p>The book introduces petrological methods and case studies for practical coursework.</p><a class="text-link" href="https://grzy.cug.edu.cn/zhouxiang/zh_CN/zzcg/81062/content/4728.htm" aria-label="View source · Practical Guide to Igneous Petrogenesis published">View source</a></li><li data-news-year="2019"><p class="news-meta"><time datetime="2019-03-13">2019-03-13</time><span>Research</span></p><h3><a href="https://kjc.cug.edu.cn/info/1191/3800.htm">Ancient sedimentary rocks help locate the Lhasa Block</a></h3><p>The study traces the position of the Lhasa Block during the breakup of the Rodinia supercontinent.</p><a class="text-link" href="https://kjc.cug.edu.cn/info/1191/3800.htm" aria-label="View source · Ancient sedimentary rocks help locate the Lhasa Block">View source</a></li>
         </ul>
       </div>
     </section>
