@@ -1,0 +1,220 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { copy, experience, news, research, site, works } from './content.mjs';
+
+const escape = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+
+const sectionIds = ['home', 'research', 'publications', 'admissions', 'about'];
+
+function urlFor(work) {
+  return work.url ?? `https://doi.org/${work.doi}`;
+}
+
+function citationFor(work) {
+  const authors = work.sourceLang ? work.authorsZh ?? work.authors : work.authors;
+  const title = work[work.sourceLang ? 'zh' : 'en'];
+  const source = [work.journalZh && work.sourceLang ? work.journalZh : work.journal, work.volume].filter(Boolean).join(', ');
+  return `${authors} (${work.year}). ${title}. ${source}. ${urlFor(work)}`;
+}
+
+function workRow(work, lang, t) {
+  const book = work.topics.includes('teaching');
+  const authors = lang === 'zh' ? work.authorsZh ?? work.authors : work.authors;
+  const journal = lang === 'zh' ? work.journalZh ?? work.journal : work.journal;
+  const search = [work.zh, work.en, work.authors, work.authorsZh, '周翔 Xiang Zhou', work.journal, work.journalZh, work.doi, work.year, ...work.topics.map(topic => t.topics[topic])].filter(Boolean).join(' ');
+  return `
+    <li id="work-${work.id}" class="publication" data-topics="${work.topics.join(' ')}" data-search="${escape(search)}">
+      <div class="publication-year"><time datetime="${work.year}">${work.year}</time><span>${book ? t.book : t.paper}</span></div>
+      <div class="publication-body">
+        <h3><a href="${escape(urlFor(work))}">${escape(work[lang])}</a></h3>
+        <p class="citation-meta">${escape(authors)}</p>
+        <p class="journal">${escape(journal)}${work.volume ? ` <span>· ${escape(work.volume)}</span>` : ''}</p>
+      </div>
+      <div class="publication-actions">
+        <a class="text-link" href="${escape(urlFor(work))}">${book ? t.bookLink : t.article}</a>
+        <button type="button" class="plain-button" data-copy="${escape(citationFor(work))}" hidden>${t.cite}</button>
+      </div>
+    </li>`;
+}
+
+function page(lang) {
+  const t = copy[lang];
+  const chinese = lang === 'zh';
+  const locale = chinese ? 'zh-CN' : 'en';
+  const root = chinese ? './' : '../';
+  const switchHref = chinese ? './en/index.html' : '../index.html';
+  const alternate = chinese ? 'en' : 'zh-CN';
+  const title = chinese ? '周翔｜中国地质大学（武汉）' : 'Xiang Zhou | China University of Geosciences (Wuhan)';
+  const pageUrl = chinese ? site.url : `${site.url}en/`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t.emailSubject)}&body=${encodeURIComponent(t.emailBody)}`;
+  const publicationList = works.map(work => workRow(work, lang, t)).join('');
+
+  const structured = {
+    '@context': 'https://schema.org', '@type': 'Person', name: t.name, alternateName: t.otherName,
+    url: pageUrl, image: `${site.url}assets/xiang-zhou.webp`, worksFor: { '@type': 'CollegeOrUniversity', name: t.university },
+    jobTitle: chinese ? '副研究员' : 'Associate Researcher', sameAs: [site.profile, site.scholar, site.orcid],
+  };
+
+  return `<!doctype html>
+<html lang="${locale}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111f26">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(t.description)}">
+  <link rel="canonical" href="${pageUrl}">
+  <link rel="alternate" hreflang="zh-CN" href="${site.url}">
+  <link rel="alternate" hreflang="en" href="${site.url}en/">
+  <link rel="alternate" hreflang="x-default" href="${site.url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(t.description)}">
+  <meta property="og:url" content="${pageUrl}">
+  <meta property="og:image" content="${site.url}assets/himalaya.webp">
+  <link rel="icon" href="${root}assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="${root}style.css">
+  <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>
+  <script src="${root}main.js" defer></script>
+</head>
+<body data-copied="${t.copied}" data-copy-fallback="${t.copyFallback}" data-count-singular="${t.result(1)}" data-count-plural="${t.result(0)}">
+  <a class="skip" href="#main">${t.skip}</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#home" aria-label="${t.homeLabel}">
+        <span class="brand-sign" aria-hidden="true">周</span>
+        <span class="brand-text"><span>${t.name}</span><span lang="${alternate}">${t.otherName}</span></span>
+      </a>
+      <nav id="site-nav" aria-label="${t.navLabel}">
+        ${sectionIds.map((id, index) => `<a href="#${id}"${index === 0 ? ' aria-current="location"' : ''}>${t.nav[index]}</a>`).join('')}
+      </nav>
+      <div class="header-actions">
+        <a class="language" href="${switchHref}" hreflang="${alternate}" lang="${alternate}" aria-label="${t.switchLabel}">${t.switchLanguage}</a>
+        <button id="menu" class="menu" type="button" aria-controls="site-nav" aria-expanded="false" hidden><span class="menu-mark" aria-hidden="true"></span>${t.menu}</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <img class="hero-photo" src="${root}assets/himalaya.webp" width="1440" height="960" fetchpriority="high" alt="">
+      <div class="frame hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">${t.university}<span aria-hidden="true"> / </span><span>${t.school}</span></p>
+          <h1 id="home-heading">${t.name}</h1>
+          <p class="hero-name" lang="${alternate}">${t.otherName}</p>
+          <p class="hero-role">${t.role}</p>
+          <p class="hero-description">${t.hero}</p>
+          <div class="hero-actions"><a class="button button-warm" href="#admissions">${t.admissionsLink}</a><a class="button button-outline" href="#research">${t.researchLink}</a></div>
+        </div>
+        <a class="photo-caption" href="#image-credit">${t.photoCaption}</a>
+      </div>
+    </section>
+
+    <section id="research" class="section" aria-labelledby="research-heading">
+      <div class="frame">
+        <header class="section-head">
+          <h2 id="research-heading">${t.researchTitle}</h2>
+          <p>${t.researchIntro}</p>
+        </header>
+        <div class="research-switcher">
+          <div class="research-tabs" data-tabs hidden aria-labelledby="research-heading">
+            ${research.map(item => `<button type="button" id="tab-${item.id}" data-research="${item.id}">${item[lang][0]}</button>`).join('')}
+          </div>
+          ${research.map(item => {
+            const work = works.find(entry => entry.id === item.work);
+            return `<div class="research-panel" id="panel-${item.id}" data-panel="${item.id}">
+            <div><h3>${item[lang][0]}</h3><p>${item[lang][1]}</p></div>
+            <div class="related"><p>${t.related}</p><a href="#work-${work.id}">${escape(work[lang])}</a></div>
+          </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="section section-white" aria-labelledby="publications-heading">
+      <div class="frame">
+        <header class="section-head split-head">
+          <div><h2 id="publications-heading">${t.worksTitle}</h2><p>${t.worksIntro}</p></div>
+          <a class="text-link" href="${escape(site.scholar)}&amp;hl=${locale}">${t.scholarLink}</a>
+        </header>
+        <div class="publication-controls" hidden>
+          <div class="topic-buttons" role="group" aria-label="${t.worksTitle}">
+            ${Object.entries(t.topics).map(([key, label]) => `<button type="button" class="chip" data-filter="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('')}
+          </div>
+          <label class="publication-search">
+            <span class="sr-only">${t.search}</span>
+            <input id="publication-search" type="search" placeholder="${t.searchPlaceholder}" autocomplete="off">
+          </label>
+        </div>
+        <p class="result-count" aria-live="polite">${t.result(works.length)}</p>
+        <ul id="publication-list" class="publications">${publicationList}</ul>
+        <p class="empty-works" hidden>${t.none}</p>
+      </div>
+    </section>
+
+    <section id="admissions" class="section admissions-section" aria-labelledby="admissions-heading">
+      <div class="frame admissions-grid">
+        <div>
+          <h2 id="admissions-heading">${t.admissionsTitle}</h2>
+          <p class="admissions-intro">${t.admissionsIntro}</p>
+          <p class="email-line"><a href="mailto:${site.email}">${site.email}</a><button type="button" class="plain-button" data-copy="${site.email}" hidden>${t.copyEmail}</button></p>
+          <div class="admissions-actions"><a class="button button-warm" href="${escape(mailto)}">${t.emailLink}</a><a class="text-link" href="${site.admissions}">${t.officialAdmissions}</a></div>
+        </div>
+        <div class="faq">
+          <h3>${t.faqTitle}</h3>
+          ${t.faq.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="frame about-grid">
+        <div class="about-intro">
+          <img src="${root}assets/xiang-zhou.webp" width="414" height="520" alt="${t.portraitAlt}" loading="lazy" decoding="async">
+          <div><h2 id="about-heading">${t.aboutTitle}</h2><p>${t.about}</p>
+          <div class="profile-links"><a class="text-link" href="${site.profile}">${t.profileLink}</a><a class="text-link" href="${site.orcid}">ORCID</a></div></div>
+        </div>
+        <div class="experience">
+          <h3>${t.experienceTitle}</h3>
+          <ol>${experience.map(({ [lang]: [date, school, detail] }) => `<li><span class="experience-date">${date}</span><div><strong>${school}</strong><span>${detail}</span></div></li>`).join('')}</ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section section-white" aria-labelledby="news-heading">
+      <div class="frame">
+        <header class="section-head"><h2 id="news-heading">${t.newsTitle}</h2><p>${t.newsIntro}</p></header>
+        <ul class="news-list">
+          ${news.map(({ date, url, [lang]: [label, heading, description] }) => `<li><p class="news-meta"><time datetime="${date}">${date}</time><span>${label}</span></p><h3><a href="${url}">${heading}</a></h3><p>${description}</p><a class="text-link" href="${url}">${t.readSource}</a></li>`).join('')}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-main"><div><strong>${t.name}</strong><p>${t.university} · ${t.location}</p></div><a class="button button-outline" href="#home">${t.footerHome}</a></div>
+      <p id="image-credit" class="image-credit">${t.imageSource} <a href="${site.imageCredit.source}">${site.imageCredit.author}</a> · <a href="${site.imageCredit.rights}">${t.photoRights}</a></p>
+    </div>
+  </footer>
+  <a class="back-home" href="#home" hidden>${t.footerHome}</a>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">${t.copyFallback}</h2>
+      <textarea id="copy-value" rows="5" readonly aria-labelledby="copy-title"></textarea>
+      <button class="button button-dark" type="submit">${chinese ? '关闭' : 'Close'}</button>
+    </form>
+  </dialog>
+  <p class="sr-only" id="copy-status" role="status"></p>
+</body>
+</html>
+`;
+}
+
+await mkdir(new URL('./en/', import.meta.url), { recursive: true });
+await Promise.all([
+  writeFile(new URL('./index.html', import.meta.url), page('zh')),
+  writeFile(new URL('./en/index.html', import.meta.url), page('en')),
+]);
