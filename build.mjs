@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, experience, news, research, site, works } from './content.mjs';
 import { exploration } from './exploration.mjs';
 
@@ -7,6 +8,12 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
 })[character]);
 
 const sectionIds = ['home', 'research', 'publications', 'admissions', 'about', 'news'];
+const assetFiles = ['style.css', 'geology.js', 'main.js'];
+const assetUrls = Object.fromEntries(await Promise.all(assetFiles.map(async filename => {
+  const contents = await readFile(new URL(filename, import.meta.url), 'utf8');
+  const version = createHash('sha256').update(contents.replaceAll('\r\n', '\n')).digest('hex').slice(0, 10);
+  return [filename, `${filename}?v=${version}`];
+})));
 
 function urlFor(work) {
   return work.url ?? `https://doi.org/${work.doi}`;
@@ -112,10 +119,10 @@ function page(lang) {
   <meta property="og:url" content="${pageUrl}">
   <meta property="og:image" content="${site.url}assets/himalaya.webp">
   <link rel="icon" href="${root}assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="${root}style.css">
+  <link rel="stylesheet" href="${root}${assetUrls['style.css']}">
   <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>
-  <script src="${root}geology.js" defer></script>
-  <script src="${root}main.js" defer></script>
+  <script src="${root}${assetUrls['geology.js']}" defer></script>
+  <script src="${root}${assetUrls['main.js']}" defer></script>
 </head>
 <body data-copied="${t.copied}" data-copy-fallback="${t.copyFallback}" data-count-singular="${t.result(1)}" data-count-plural="${t.result(0)}">
   <a class="skip" href="#main">${t.skip}</a>
