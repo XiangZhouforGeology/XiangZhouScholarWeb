@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { copy, experience, news, research, site, works } from './content.mjs';
+import { copy, experience, fieldFootage, news, research, site, works } from './content.mjs';
 import { exploration } from './exploration.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -187,6 +187,21 @@ function page(lang) {
       </div>
     </section>
 
+    <section id="field-footage" class="section footage-section" aria-labelledby="footage-heading">
+      <div class="frame">
+        <header class="section-head"><h2 id="footage-heading">${t.footageTitle}</h2></header>
+        <div class="footage-grid">
+          ${fieldFootage.map(({ file, seconds, [lang]: name }) => `<article class="footage-card">
+            <a class="footage-preview" href="${root}assets/videos/${file}-stabilized.mp4" data-footage="${escape(name)}" aria-label="${escape(t.playFootage(name, seconds))}">
+              <img src="${root}assets/videos/${file}.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="footage-play" aria-hidden="true"></span><span class="footage-time" aria-hidden="true">0:${seconds}</span>
+            </a>
+            <h3>${escape(name)}</h3>
+          </article>`).join('\n          ')}
+        </div>
+      </div>
+    </section>
+
     <section id="publications" class="section section-white" aria-labelledby="publications-heading">
       <div class="frame">
         <header class="section-head split-head">
@@ -261,9 +276,9 @@ function page(lang) {
   </footer>
   <a class="back-home" href="#home" hidden>${t.footerHome}</a>
   <dialog id="geology-dialog" class="geology-dialog" aria-labelledby="geology-dialog-title">
-    <header class="diagram-dialog-header">
+    <header class="dialog-header">
       <h2 id="geology-dialog-title">${t.exploreDiagram}</h2>
-      <form method="dialog"><button type="submit" class="plain-button diagram-close">${t.diagramClose}</button></form>
+      <form method="dialog"><button type="submit" class="plain-button diagram-close">${t.close}</button></form>
     </header>
     <figure class="diagram-dialog-figure">
       <canvas width="960" height="490" aria-hidden="true"></canvas>
@@ -277,11 +292,18 @@ function page(lang) {
       <p class="diagram-detail"></p>
     </div>
   </dialog>
+  <dialog id="footage-dialog" class="footage-dialog" aria-labelledby="footage-dialog-title">
+    <header class="dialog-header">
+      <h2 id="footage-dialog-title">${t.footageTitle}</h2>
+      <form method="dialog"><button type="submit" class="plain-button">${t.close}</button></form>
+    </header>
+    <video controls playsinline muted preload="none" aria-labelledby="footage-dialog-title"></video>
+  </dialog>
   <dialog id="copy-dialog" aria-labelledby="copy-title">
     <form method="dialog">
       <h2 id="copy-title">${t.copyFallback}</h2>
       <textarea id="copy-value" rows="5" readonly aria-labelledby="copy-title"></textarea>
-      <button class="button button-dark" type="submit">${chinese ? '关闭' : 'Close'}</button>
+      <button class="button button-dark" type="submit">${t.close}</button>
     </form>
   </dialog>
   <p class="sr-only" id="copy-status" role="status"></p>

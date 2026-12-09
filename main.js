@@ -188,6 +188,39 @@ function setupCopyButtons() {
   });
 }
 
+function setupFootage() {
+  const dialog = document.querySelector('#footage-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+
+  const player = dialog.querySelector('video');
+  const title = dialog.querySelector('h2');
+  let opener;
+
+  document.querySelectorAll('[data-footage]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      title.textContent = link.dataset.footage;
+      player.poster = link.querySelector('img').src;
+      player.muted = true;
+      dialog.showModal();
+      player.src = link.href;
+      player.play().catch(() => {});
+    });
+  });
+
+  dialog.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.removeAttribute('poster');
+    player.load();
+    opener?.focus({ preventScroll: true });
+  });
+}
+
 function setupNews() {
   const filters = document.querySelector('.news-filters');
   const buttons = [...filters.querySelectorAll('button')];
@@ -212,4 +245,5 @@ setupNavigation();
 setupResearch();
 setupPublications();
 setupCopyButtons();
+setupFootage();
 setupNews();

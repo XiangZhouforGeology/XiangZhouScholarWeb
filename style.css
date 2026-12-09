@@ -137,6 +137,18 @@ h1 { margin-top: 1.05rem; font-size: clamp(4.35rem, 7.5vw, 7rem); font-weight: 7
 .related-title { color: #263c32; font-weight: 700; }
 .related-meta { margin-block: .28rem .5rem; color: #4d5e54; font-size: .86rem; }
 
+.footage-section { border-top: 1px solid var(--line); padding-block: clamp(2.65rem, 5vw, 4.5rem); }
+.footage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.55rem); }
+.footage-card { overflow: hidden; border: 1px solid #cbd7cb; border-radius: 5px; background: var(--white); }
+.footage-card h3 { padding: .8rem 1rem .9rem; }
+.footage-preview { position: relative; display: block; background: var(--deep); }
+.footage-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.footage-preview:focus-visible { outline-color: var(--gold); outline-offset: -4px; }
+.footage-play { position: absolute; inset: 50% auto auto 50%; display: grid; width: 56px; height: 56px; place-items: center; transform: translate(-50%, -50%); border: 1px solid var(--gold); border-radius: 50%; background: #182b25e6; }
+.footage-play::before { content: ''; margin-left: 4px; border-block: 8px solid transparent; border-left: 13px solid var(--gold); }
+.footage-preview:hover .footage-play, .footage-preview:focus-visible .footage-play { background: var(--green); }
+.footage-time { position: absolute; right: .6rem; bottom: .55rem; padding: .1rem .42rem; border-radius: 3px; background: #111f26ed; color: #fffdf6; font-size: .84rem; font-variant-numeric: tabular-nums; }
+
 .publication-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .9rem; }
 .topic-buttons { display: flex; flex-wrap: wrap; gap: .42rem; }
 .chip { min-height: 42px; padding: .38rem .78rem; border: 1px solid var(--line); border-radius: 40px; background: var(--white); color: var(--green); font-size: .86rem; font-weight: 700; }
@@ -215,8 +227,11 @@ dialog::backdrop { background: rgba(15, 25, 21, .66); }
 dialog h2 { margin-bottom: .65rem; font: 700 1.16rem var(--sans); }
 dialog textarea { display: block; width: 100%; padding: .55rem; margin-bottom: .85rem; border: 1px solid #a9b1a8; border-radius: 4px; resize: vertical; }
 .geology-dialog { width: min(580px, calc(100% - 1.25rem)); max-height: calc(100dvh - 1.25rem); padding: clamp(.75rem, 3vw, 1.25rem); overflow: auto; overscroll-behavior: contain; }
-.diagram-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .7rem; }
-.diagram-dialog-header h2 { margin: 0; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .7rem; }
+.dialog-header h2 { margin: 0; }
+.footage-dialog { width: min(820px, calc(100% - 1.25rem)); max-height: calc(100dvh - 1.25rem); padding: clamp(.75rem, 2vw, 1.15rem); overflow: auto; overscroll-behavior: contain; }
+.footage-dialog button { min-width: 3.1rem; }
+.footage-dialog video { display: block; width: 100%; max-height: calc(100dvh - 7rem); aspect-ratio: 16 / 9; object-fit: contain; background: var(--deep); }
 .diagram-close { min-width: 3.1rem; }
 .diagram-dialog-figure { overflow: hidden; margin: 0; border: 1px solid #96aea1; border-radius: 4px; background: #f0f5eb; }
 .diagram-dialog-figure canvas { display: block; width: 100%; height: auto; }
@@ -286,6 +301,7 @@ dialog textarea { display: block; width: 100%; padding: .55rem; margin-bottom: .
   .publication-actions { grid-column: 2; }
   .publication-year time { font-size: 1.05rem; }
   .admissions-grid, .news-list { grid-template-columns: 1fr; }
+  .footage-grid { grid-template-columns: 1fr; }
   .about-intro { grid-template-columns: minmax(82px, 28%) minmax(0, 1fr); gap: .8rem; }
   .footer-main .button { flex: none; }
 }

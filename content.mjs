@@ -25,7 +25,8 @@ export const copy = {
     admissionsLink: '硕士招生', researchLink: '浏览研究方向', researchTitle: '研究方向',
     researchIntro: '从青藏高原到现代洋中脊，结合矿物学、岩石学与地球化学，追踪岩石记录的构造、岩浆和热液过程。',
     researchHint: '向下滚动或点选线索，查看图中对应位置。点击剖面可进一步探索。', diagramLabel: '概念剖面 · 不按比例',
-    exploreDiagram: '探索剖面', diagramOptions: '切换观察点', diagramCue: '图上看哪里', diagramClose: '关闭',
+    exploreDiagram: '探索剖面', diagramOptions: '切换观察点', diagramCue: '图上看哪里', close: '关闭',
+    footageTitle: '野外影像', playFootage: (title, seconds) => `播放${title}，${seconds} 秒`,
     related: '相关论文', worksTitle: '学术成果', worksIntro: '代表性论文与教材。可按主题筛选，或搜索题名、作者、期刊和 DOI。', scholarLink: '在 Google Scholar 查看完整列表',
     topics: { all: '全部成果', crust: '大陆岩石圈', ridges: '大洋岩石圈', subduction: '俯冲与熔岩反应', teaching: '教学著作' },
     search: '搜索学术成果', searchPlaceholder: '搜索题名、作者、DOI…', result: n => `共 ${n} 项成果`, none: '未找到匹配的成果。请更换搜索词或筛选主题。',
@@ -52,7 +53,8 @@ export const copy = {
     admissionsLink: 'Master’s admissions', researchLink: 'Explore my research', researchTitle: 'Research',
     researchIntro: 'From the Tibetan Plateau to modern ocean ridges, I use mineralogy, petrology, and geochemistry to trace tectonic, magmatic, and hydrothermal processes recorded in rocks.',
     researchHint: 'Scroll or select a clue to follow the highlights. Open the cross-section to examine each observation.', diagramLabel: 'Conceptual section · not to scale',
-    exploreDiagram: 'Explore the cross-section', diagramOptions: 'Choose an observation', diagramCue: 'Where to look', diagramClose: 'Close',
+    exploreDiagram: 'Explore the cross-section', diagramOptions: 'Choose an observation', diagramCue: 'Where to look', close: 'Close',
+    footageTitle: 'Field footage', playFootage: (title, seconds) => `Play ${title}, ${seconds} seconds`,
     related: 'Related publication', worksTitle: 'Selected publications', worksIntro: 'Browse peer-reviewed papers and a teaching book. Filter by topic or search by title, author, journal, or DOI.', scholarLink: 'View all publications on Google Scholar',
     topics: { all: 'All works', crust: 'Continental lithosphere', ridges: 'Oceanic lithosphere', subduction: 'Subduction & melt–rock interaction', teaching: 'Teaching book' },
     search: 'Search publications', searchPlaceholder: 'Search titles, authors, DOIs…', result: n => `${n} ${n === 1 ? 'work' : 'works'}`, none: 'No matching works. Try a different search or topic.',
@@ -92,6 +94,11 @@ export const research = [
     en: ['Subduction-zone processes', 'Rock assemblages in forearc mantle and ophiolites preserve evidence of how melts and fluids migrate, react, and change mantle composition in subduction zones.'],
     work: 'yushigou',
   },
+];
+
+export const fieldFootage = [
+  { file: 'snow-peaks', seconds: 15, zh: '雪山与山前地貌', en: 'Snow peaks and foothills' },
+  { file: 'mountain-lakeshore', seconds: 13, zh: '湖岸与雪山', en: 'Lakeshore and snow peaks' },
 ];
 
 export const works = [

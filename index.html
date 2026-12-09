@@ -16,10 +16,10 @@
   <meta property="og:url" content="https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/">
   <meta property="og:image" content="https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/assets/himalaya.webp">
   <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=b4e572baba">
+  <link rel="stylesheet" href="./style.css?v=9fdae81cb6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"周翔","alternateName":"Xiang Zhou","url":"https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/","image":"https://xiangzhouforgeology.github.io/XiangZhouScholarWeb/assets/xiang-zhou.webp","worksFor":{"@type":"CollegeOrUniversity","name":"中国地质大学（武汉）"},"jobTitle":"副研究员","sameAs":["https://grzy.cug.edu.cn/096088/zh_CN/index/11636/list/index.htm","https://scholar.google.com/citations?user=rpYxnDgAAAAJ","https://orcid.org/0000-0001-5089-8283"]}</script>
   <script src="./geology.js?v=74b4e8c434" defer></script>
-  <script src="./main.js?v=059dfabb99" defer></script>
+  <script src="./main.js?v=df689c6c16" defer></script>
 </head>
 <body data-copied="已复制" data-copy-fallback="请手动复制下方引用" data-count-singular="共 1 项成果" data-count-plural="共 0 项成果">
   <a class="skip" href="#main">跳到主要内容</a>
@@ -210,6 +210,28 @@
       </div>
     </section>
 
+    <section id="field-footage" class="section footage-section" aria-labelledby="footage-heading">
+      <div class="frame">
+        <header class="section-head"><h2 id="footage-heading">野外影像</h2></header>
+        <div class="footage-grid">
+          <article class="footage-card">
+            <a class="footage-preview" href="./assets/videos/snow-peaks-stabilized.mp4" data-footage="雪山与山前地貌" aria-label="播放雪山与山前地貌，15 秒">
+              <img src="./assets/videos/snow-peaks.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="footage-play" aria-hidden="true"></span><span class="footage-time" aria-hidden="true">0:15</span>
+            </a>
+            <h3>雪山与山前地貌</h3>
+          </article>
+          <article class="footage-card">
+            <a class="footage-preview" href="./assets/videos/mountain-lakeshore-stabilized.mp4" data-footage="湖岸与雪山" aria-label="播放湖岸与雪山，13 秒">
+              <img src="./assets/videos/mountain-lakeshore.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="footage-play" aria-hidden="true"></span><span class="footage-time" aria-hidden="true">0:13</span>
+            </a>
+            <h3>湖岸与雪山</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="publications" class="section section-white" aria-labelledby="publications-heading">
       <div class="frame">
         <header class="section-head split-head">
@@ -392,7 +414,7 @@
   </footer>
   <a class="back-home" href="#home" hidden>回到首页</a>
   <dialog id="geology-dialog" class="geology-dialog" aria-labelledby="geology-dialog-title">
-    <header class="diagram-dialog-header">
+    <header class="dialog-header">
       <h2 id="geology-dialog-title">探索剖面</h2>
       <form method="dialog"><button type="submit" class="plain-button diagram-close">关闭</button></form>
     </header>
@@ -407,6 +429,13 @@
       <p class="diagram-cue"><strong>图上看哪里</strong><span></span></p>
       <p class="diagram-detail"></p>
     </div>
+  </dialog>
+  <dialog id="footage-dialog" class="footage-dialog" aria-labelledby="footage-dialog-title">
+    <header class="dialog-header">
+      <h2 id="footage-dialog-title">野外影像</h2>
+      <form method="dialog"><button type="submit" class="plain-button">关闭</button></form>
+    </header>
+    <video controls playsinline muted preload="none" aria-labelledby="footage-dialog-title"></video>
   </dialog>
   <dialog id="copy-dialog" aria-labelledby="copy-title">
     <form method="dialog">
