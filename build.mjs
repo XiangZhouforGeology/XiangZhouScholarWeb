@@ -49,25 +49,35 @@ function workRow(work, lang, t) {
 function researchPanel(item, lang, t) {
   const [name, description] = item[lang];
   const work = works.find(entry => entry.id === item.work);
+  const journal = lang === 'zh' ? work.journalZh ?? work.journal : work.journal;
   const { question, legend, steps, exercise, choices } = exploration[item.id][lang];
   return `
     <div class="research-panel" id="panel-${item.id}" data-panel="${item.id}">
       <div class="research-panel-head">
         <h3>${name}</h3><p>${description}</p>
       </div>
+      <div class="research-question">
+        <h4>${question}</h4>
+        <p class="field-hint" hidden>${t.researchHint}</p>
+      </div>
       <div class="research-exploration">
         <figure class="geology-figure" data-geology="${item.id}" hidden>
-          <canvas width="960" height="490" aria-hidden="true"></canvas>
+          <button type="button" class="diagram-trigger" aria-haspopup="dialog"
+            aria-controls="geology-dialog" aria-label="${escape(`${t.exploreDiagram} · ${name}`)}">
+            <canvas width="960" height="490" aria-hidden="true"></canvas>
+            <span class="diagram-trigger-label">${t.exploreDiagram}<span class="diagram-expand" aria-hidden="true"></span></span>
+          </button>
           <figcaption>
             <div class="diagram-caption"><strong class="diagram-observation">${steps[0][0]}</strong><span>${t.diagramLabel}</span></div>
             <ul class="diagram-legend">${legend.map(label => `<li>${label}</li>`).join('')}</ul>
           </figcaption>
         </figure>
         <div class="field-notes">
-          <h4>${question}</h4>
-          <p class="field-hint" hidden>${t.researchHint}</p>
           <ol>
-            ${steps.map(([label, detail]) => `<li class="field-step"><h5 class="field-step-title">${label}</h5><button type="button" aria-pressed="false" hidden>${label}</button><p>${detail}</p></li>`).join('')}
+            ${steps.map(([label, detail, cue]) => `<li class="field-step">
+              <h5 class="field-step-title">${label}</h5><button type="button" aria-pressed="false" hidden>${label}</button>
+              <p class="field-cue" hidden>${cue}</p><p class="field-detail">${detail}</p>
+            </li>`).join('')}
           </ol>
         </div>
       </div>
@@ -76,7 +86,11 @@ function researchPanel(item, lang, t) {
           <h4>${exercise}</h4>
           ${choices.map(([choice, feedback]) => `<details name="exercise-${item.id}"><summary>${choice}</summary><p>${feedback}</p></details>`).join('')}
         </div>
-        <div class="related"><p>${t.related}</p><a href="#work-${work.id}">${escape(work[lang])}</a></div>
+        <div class="related">
+          <h4>${t.related}</h4><a class="related-title" href="#work-${work.id}">${escape(work[lang])}</a>
+          <p class="related-meta">${escape(journal)} · ${work.year}</p>
+          <a class="text-link" href="${escape(urlFor(work))}">${t.article}</a>
+        </div>
       </div>
     </div>`;
 }
@@ -246,6 +260,23 @@ function page(lang) {
     </div>
   </footer>
   <a class="back-home" href="#home" hidden>${t.footerHome}</a>
+  <dialog id="geology-dialog" class="geology-dialog" aria-labelledby="geology-dialog-title">
+    <header class="diagram-dialog-header">
+      <h2 id="geology-dialog-title">${t.exploreDiagram}</h2>
+      <form method="dialog"><button type="submit" class="plain-button diagram-close">${t.diagramClose}</button></form>
+    </header>
+    <figure class="diagram-dialog-figure">
+      <canvas width="960" height="490" aria-hidden="true"></canvas>
+      <figcaption>
+        <span>${t.diagramLabel}</span><ul class="diagram-legend"></ul>
+      </figcaption>
+    </figure>
+    <div class="diagram-options" role="group" aria-label="${t.diagramOptions}"></div>
+    <div class="diagram-feedback" aria-live="polite" aria-atomic="true">
+      <p class="diagram-cue"><strong>${t.diagramCue}</strong><span></span></p>
+      <p class="diagram-detail"></p>
+    </div>
+  </dialog>
   <dialog id="copy-dialog" aria-labelledby="copy-title">
     <form method="dialog">
       <h2 id="copy-title">${t.copyFallback}</h2>

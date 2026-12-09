@@ -151,6 +151,54 @@ function createGeologyScene(canvas, name) {
   };
 }
 
+function setupDiagramDialog(chapters) {
+  const dialog = document.querySelector('#geology-dialog');
+  const title = dialog.querySelector('h2');
+  const figure = dialog.querySelector('figure');
+  const canvas = figure.querySelector('canvas');
+  const legend = figure.querySelector('.diagram-legend');
+  const options = dialog.querySelector('.diagram-options');
+  const cue = dialog.querySelector('.diagram-cue span');
+  const detail = dialog.querySelector('.diagram-detail');
+  let opener;
+
+  chapters.forEach(chapter => {
+    const trigger = chapter.figure.querySelector('.diagram-trigger');
+    trigger.addEventListener('click', () => {
+      opener = trigger;
+      title.textContent = trigger.getAttribute('aria-label');
+      figure.dataset.geology = chapter.figure.dataset.geology;
+      const swatches = chapter.figure.querySelector('.diagram-legend').children;
+      legend.replaceChildren(...Array.from(swatches, item => item.cloneNode(true)));
+      const render = createGeologyScene(canvas, chapter.panel.dataset.panel);
+      const choices = chapter.buttons.map(button => {
+        const choice = document.createElement('button');
+        choice.type = 'button';
+        choice.textContent = button.textContent;
+        return choice;
+      });
+
+      function select(index) {
+        choices.forEach((choice, current) => {
+          choice.setAttribute('aria-pressed', String(index === current));
+        });
+        const step = chapter.steps[index];
+        cue.textContent = step.querySelector('.field-cue').textContent;
+        detail.textContent = step.querySelector('.field-detail').textContent;
+        render(index, false);
+      }
+
+      choices.forEach((choice, index) => choice.addEventListener('click', () => select(index)));
+      options.replaceChildren(...choices);
+      select(chapter.active);
+      dialog.showModal();
+      choices[chapter.active].focus({ preventScroll: true });
+    });
+  });
+
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+}
+
 function setupGeology(panels) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let queued = false;
@@ -216,6 +264,8 @@ function setupGeology(panels) {
       const step = chapter.steps[index];
       button.hidden = false;
       step.querySelector('.field-step-title').hidden = true;
+      step.querySelector('.field-cue').hidden = false;
+      step.querySelector('.field-detail').hidden = true;
       button.addEventListener('click', () => {
         chapter.manual = { scroll: window.scrollY };
         paint(chapter, index);
@@ -223,6 +273,7 @@ function setupGeology(panels) {
     });
     paint(chapter, 0);
   });
+  setupDiagramDialog(chapters);
 
   window.addEventListener('resize', queueUpdate);
   window.addEventListener('scroll', queueUpdate, { passive: true });

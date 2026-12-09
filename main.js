@@ -148,7 +148,7 @@ function setupPublications() {
 
   chips.forEach(chip => chip.addEventListener('click', () => selectTopic(chip.dataset.filter)));
   search.addEventListener('input', filter);
-  document.querySelectorAll('.related a').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('.related-title').forEach(link => link.addEventListener('click', () => {
     reveal(document.getElementById(link.hash.slice(1)));
   }));
   window.addEventListener('hashchange', () => {
